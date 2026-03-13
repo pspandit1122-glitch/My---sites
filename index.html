@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sharma Sweets</title>
+<style>
+body{font-family:Arial;margin:0;background:#fff7f0}
+header{background:#c0392b;color:white;padding:15px;text-align:center}
+nav{background:#e67e22;padding:10px;text-align:center}
+nav a{color:white;margin:0 10px;text-decoration:none;font-weight:bold}
+.banner{padding:40px;text-align:center;background:#fdebd0}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;padding:20px}
+.card{background:white;padding:15px;border-radius:8px;box-shadow:0 2px 5px rgba(0,0,0,0.1);text-align:center}
+.card img{width:100%;border-radius:8px}
+button{background:#e67e22;color:white;border:none;padding:10px 15px;border-radius:5px;cursor:pointer}
+section{padding:20px}
+footer{background:#c0392b;color:white;text-align:center;padding:15px;margin-top:20px}
+input,textarea{padding:8px;margin:5px;width:90%;max-width:400px}
+.offer{background:#fdebd0;padding:15px;margin:10px;border-radius:8px}
+.review{background:white;padding:10px;margin:10px;border-radius:8px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Sharma Sweets</h1>
+<p>Fresh Traditional Indian Sweets</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#products">Products</a>
+<a href="#offers">Offers</a>
+<a href="#reviews">Reviews</a>
+<a href="#order">Order</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<section class="banner" id="home">
+<h2>Welcome to Sharma Sweets</h2>
+<p>Delicious sweets for festivals, weddings and celebrations.</p>
+<button onclick="scrollToProducts()">Order Now</button>
+</section>
+
+<section id="products">
+<h2 style="text-align:center">Our Sweets</h2>
+<div class="products" id="productList"></div>
+</section>
+
+<section id="offers">
+<h2>Festival Offers</h2>
+<div class="offer">Diwali Special: 10% discount on Gift Boxes</div>
+<div class="offer">Wedding Orders: Free delivery for large orders</div>
+<div class="offer">Holi Special: Buy 2kg sweets get 200g free</div>
+</section>
+
+<section id="order">
+<h2>Place Your Order (Cash on Delivery)</h2>
+<form onsubmit="placeOrder(event)">
+<input id="name" placeholder="Your Name" required><br>
+<input id="phone" placeholder="Phone Number" required><br>
+<textarea id="address" placeholder="Address" required></textarea><br>
+<button type="submit">Submit Order</button>
+</form>
+<p id="orderMessage"></p>
+</section>
+
+<section id="reviews">
+<h2>Customer Reviews</h2>
+<div class="review">"Very tasty sweets!" ⭐⭐⭐⭐⭐</div>
+<div class="review">"Best laddoos in the village." ⭐⭐⭐⭐⭐</div>
+<div class="review">"Good quality and fresh." ⭐⭐⭐⭐</div>
+</section>
+
+<section id="contact" style="text-align:center">
+<h2>Contact & Location</h2>
+<p>Phone: 9876543210</p>
+
+<iframe src="https://maps.google.com/maps?q=india&t=&z=13&ie=UTF8&iwloc=&output=embed" width="90%" height="300"></iframe>
+
+<br><br>
+<a href="https://wa.me/919876543210"><button>Order on WhatsApp</button></a>
+</section>
+
+<section id="admin">
+<h2>Admin Panel (Add Sweet)</h2>
+<input id="pname" placeholder="Sweet Name"><br>
+<input id="pprice" placeholder="Price"><br>
+<input id="pimage" placeholder="Image URL"><br>
+<button onclick="addProduct()">Add Sweet</button>
+</section>
+
+<footer>
+<p>© 2026 Sharma Sweets</p>
+</footer>
+
+<script>
+let cart=[];
+
+let products=[
+{name:"Ladoo",price:"₹300/kg",image:"https://upload.wikimedia.org/wikipedia/commons/6/69/Besan_laddoo.jpg"},
+{name:"Barfi",price:"₹350/kg",image:"https://upload.wikimedia.org/wikipedia/commons/5/5b/Kaju_katli_sweets.jpg"},
+{name:"Jalebi",price:"₹200/kg",image:"https://upload.wikimedia.org/wikipedia/commons/2/2b/Jalebi.jpg"},
+{name:"Rasgulla",price:"₹250/kg",image:"https://upload.wikimedia.org/wikipedia/commons/0/0b/Rasgulla.jpg"}
+];
+
+function displayProducts(){
+let container=document.getElementById("productList");
+container.innerHTML="";
+products.forEach((p,i)=>{
+container.innerHTML+=`
+<div class="card">
+<img src="${p.image}">
+<h3>${p.name}</h3>
+<p>${p.price}</p>
+<button onclick="addToCart('${p.name}')">Add to Cart</button>
+</div>`;
+});
+}
+
+function addToCart(item){
+cart.push(item);
+alert(item+" added to cart");
+}
+
+function placeOrder(e){
+e.preventDefault();
+let name=document.getElementById("name").value;
+let phone=document.getElementById("phone").value;
+let address=document.getElementById("address").value;
+
+document.getElementById("orderMessage").innerText=
+"Thank you "+name+"! Your order has been received. Payment: Cash on Delivery.";
+}
+
+function scrollToProducts(){
+document.getElementById('products').scrollIntoView({behavior:'smooth'});
+}
+
+function addProduct(){
+let name=document.getElementById("pname").value;
+let price=document.getElementById("pprice").value;
+let image=document.getElementById("pimage").value;
+
+if(name && price && image){
+products.push({name:name,price:price,image:image});
+displayProducts();
+alert("Sweet added!");
+}
+}
+
+displayProducts();
+</script>
+
+</body>
+</html>
